@@ -1,0 +1,38 @@
+print("--contact book--")
+contact={}
+opitions={1:"add contact",
+2:"view contact",
+3:"exit"}
+while True:
+  print({1:"add contact",
+2:"view contact",
+3:"exit"})
+
+  choice=int(input("enter choice: "))
+  if choice==1:
+    name= input("enter name: ")
+    number=input("enter number: ")
+    if len(number)==10 and number.isdigit():
+       num=int(number)
+       contact[name]=num
+    else:
+       print("× enter 10 digit ×")
+
+
+  elif choice==2:
+    if len(contact) ==0 :
+      print("u don't have contact")
+
+    else:
+      for key,value in contact.items():
+        print(f"{key}:{value}")
+
+  elif choice==3:
+    with open("my_contact.text","w")as file:
+      for name,num in contact.items():
+        file.write(f"{name}:{num}\n")
+        print("contact saved to my_contact.text")
+    break
+
+  else:
+    print("invalid choice")
